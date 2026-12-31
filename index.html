@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>জাপি ২০২৭ - অসমীয়া সাহিত্যৰ ডিজিটেল মঞ্চ</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#d97706">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="জাপি ২০২৭">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --crimson: #e11d48;
+      --title-color: #9f1239;
+      --emerald: #059669;
+      --bg: #fff9f0;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #f3d5a5;
+      --shadow: 0 8px 24px rgba(217, 119, 6, 0.14);
+      --read-size: 19px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff7e6 0%, #ffeccc 100%);
+      color: var(--text);
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 35px rgba(0,0,0,0.12);
+      padding-bottom: 104px;
+      font-size: 16px;
+    }
+
+    /* ===== BRIGHT FESTIVE HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #e11d48 100%);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.28);
+    }
+    .logo-box { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .logo-box img {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #fef08a; background: #fff;
+    }
+    .logo-box h1 {
+      font-family: 'Noto Serif Bengali', serif; font-size: 24px; color: #fff;
+      font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.25); white-space: nowrap;
+    }
+    .search-wrap { flex: 1; position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 10px 38px 10px 14px; border-radius: 25px; border: none;
+      background: rgba(255,255,255,0.96); font-size: 15px; outline: none;
+    }
+    .search-wrap i {
+      position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--primary-dark); font-size: 16px; cursor: pointer;
+    }
+    .menu-btn {
+      background: rgba(255,255,255,0.26); border: 2px solid #fef08a;
+      color: #fff; width: 46px; height: 46px; border-radius: 14px; font-size: 23px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* ===== CLEAN HERO BANNER (NO TEXT OVER IMAGE) ===== */
+    .banner-card {
+      margin: 12px 12px 10px; border-radius: 18px; overflow: hidden;
+      background: var(--card); box-shadow: var(--shadow); border: 2px solid #fbbf24;
+    }
+    .banner-img {
+      width: 100%; height: auto; max-height: 220px; object-fit: cover; display: block;
+      background: #f59e0b;
+    }
+
+    /* Day Special Strip below Banner */
+    .day-special {
+      margin: 0 12px 12px;
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      padding: 11px 14px; border-radius: 14px; font-size: 15px; font-weight: 700; color: #92400e;
+      display: flex; align-items: center; gap: 8px; border: 1.5px solid #f59e0b;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.1);
+    }
+
+    /* ===== CATEGORY BUTTONS ===== */
+    .cat-grid {
+      display: flex; gap: 9px; overflow-x: auto; padding: 2px 12px 12px; scrollbar-width: none;
+    }
+    .cat-grid::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto; padding: 10px 18px; border-radius: 25px;
+      border: 1.5px solid var(--primary); background: #fff; color: var(--primary-dark);
+      font-size: 15.5px; font-weight: 700; box-shadow: 0 3px 8px rgba(217,119,6,0.12);
+      cursor: pointer; transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #e11d48);
+      color: #fff; border-color: #e11d48;
+    }
+
+    /* ===== POST CARDS ===== */
+    .post-card {
+      margin: 0 12px 16px; background: #fff; border-radius: 20px;
+      border: 1.5px solid var(--border); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .post-card.pinned { border: 2px solid #e11d48; }
+    .pin-banner {
+      background: linear-gradient(90deg, #e11d48, #b45309); color: #fff;
+      font-size: 13px; font-weight: 700; padding: 5px 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .post-head {
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px 10px;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border-bottom: 1px solid #fde68a;
+    }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #f59e0b; background: #eee; cursor: pointer;
+    }
+    .post-author-info { flex: 1; cursor: pointer; }
+    .post-author-name {
+      font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .member-badge {
+      background: #dcfce7; color: #15803d; font-size: 12px; padding: 2px 9px;
+      border-radius: 12px; font-weight: 700; border: 1px solid #86efac;
+    }
+    .post-meta { font-size: 12.5px; color: var(--muted); }
+    .post-tag {
+      background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e;
+      padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 700;
+      border: 1px solid #f59e0b;
+    }
+    .post-title {
+      font-family: 'Noto Serif Bengali', serif;
+      padding: 13px 16px 2px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--title-color);
+      line-height: 1.45;
+      text-align: justify;
+    }
+    .post-body {
+      font-family: 'Noto Serif Bengali', serif;
+      padding: 10px 16px 12px;
+      font-size: 18px;
+      line-height: 1.9;
+      text-align: justify;
+      text-justify: inter-word;
+      white-space: pre-wrap;
+      color: #1c1917;
+    }
+    .read-more-btn {
+      display: inline-block; margin: 0 16px 14px; padding: 8px 16px;
+      background: #fffbeb; color: #b45309; border: 1.5px solid #f59e0b;
+      border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .post-img { width: 100%; max-height: 360px; object-fit: cover; display: block; margin-top: 4px; }
+    .post-stats {
+      padding: 9px 16px; font-size: 14px; color: var(--muted); font-weight: 600;
+      display: flex; justify-content: space-between; background: #fffdf7; border-top: 1px solid #fef3c7;
+    }
+    .post-actions { display: flex; padding: 7px; gap: 6px; background: #fff; border-top: 1px solid #fde68a; }
+    .act-btn {
+      flex: 1; padding: 11px 5px; background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 13px; font-size: 14.5px; color: #92400e; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+    }
+    .act-btn.liked { background: linear-gradient(135deg, #f59e0b, #e11d48); color: #fff; border-color: #e11d48; }
+    .act-btn.saved { background: #059669; color: #fff; border-color: #059669; }
+
+    /* Comments */
+    .comments-box { padding: 12px; background: #fffbeb; border-top: 1px solid #fde68a; display: none; }
+    .comments-box.open { display: block; }
+    .comment-item { background: #fff; padding: 10px; border-radius: 12px; margin-bottom: 8px; font-size: 15px; border: 1px solid #fde68a; text-align: justify; }
+    .comment-author { font-weight: 700; font-size: 13.5px; color: var(--primary-dark); }
+    .reply-item { margin-left: 16px; margin-top: 6px; padding: 6px 10px; background: #fef3c7; border-radius: 10px; font-size: 14px; text-align: justify; }
+    .comment-form { display: flex; gap: 6px; margin-top: 8px; }
+    .comment-form input { flex: 1; padding: 10px 13px; border-radius: 20px; border: 1px solid #f59e0b; font-size: 15px; outline: none; }
+    .comment-form button {
+      background: linear-gradient(135deg, #f59e0b, #e11d48); color: #fff;
+      border: none; border-radius: 20px; padding: 0 16px; font-weight: 700; font-size: 14.5px; cursor: pointer;
+    }
+
+    /* Ad Slot */
+    .ad-card {
+      margin: 0 12px 14px; padding: 10px; background: #fffdf5;
+      border: 1.5px dashed #f59e0b; border-radius: 14px; text-align: center; font-size: 14px;
+    }
+
+    /* ===== DESIGNED PAGES ===== */
+    .page-hero {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      text-align: center;
+    }
+    .page-hero i { font-size: 26px; color: #b45309; margin-bottom: 4px; }
+    .page-card {
+      background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px;
+      margin-bottom: 12px; font-family: 'Noto Serif Bengali', serif; font-size: 17px;
+      line-height: 1.9; text-align: justify; white-space: pre-line; box-shadow: 0 4px 12px rgba(217,119,6,0.08);
+    }
+
+    /* ===== DIGITAL VIP ID CARD ===== */
+    .id-card {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 45%, #d97706 100%);
+      color: #fff; border-radius: 18px; padding: 18px; text-align: center;
+      border: 3px solid #fef08a; box-shadow: 0 10px 25px rgba(120,53,15,0.35);
+      margin: 8px 0;
+    }
+    .id-card img {
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #fef08a; margin: 8px auto; display: block;
+    }
+    .id-card h3 { font-family: 'Noto Serif Bengali', serif; font-size: 21px; color: #fef08a; }
+    .id-card .id-no { font-size: 16px; font-weight: 700; background: rgba(0,0,0,0.25); display: inline-block; padding: 4px 14px; border-radius: 20px; margin: 6px 0; }
+
+    /* ===== READING MODE CONTROLS & PROGRESS ===== */
+    .progress-track { height: 6px; background: #fef3c7; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #e11d48); }
+    .read-controls {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #fde68a;
+    }
+    .rc-btn {
+      background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
+      padding: 6px 14px; border-radius: 11px; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .full-read-title {
+      font-family: 'Noto Serif Bengali', serif; font-size: 22px; font-weight: 700;
+      color: var(--title-color); margin-bottom: 10px; text-align: justify;
+    }
+    .full-read-body {
+      font-family: 'Noto Serif Bengali', serif; font-size: var(--read-size);
+      line-height: 1.95; text-align: justify; text-justify: inter-word;
+      white-space: pre-wrap; color: #1c1917;
+    }
+
+    /* ===== FIXED BOTTOM NAVIGATION BAR ===== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 500px; height: 76px; z-index: 150;
+      background: #ffffff; border-top: 2px solid #fbbf24;
+      box-shadow: 0 -4px 20px rgba(217, 119, 6, 0.18);
+      display: flex; align-items: center; justify-content: space-around; padding: 0 6px;
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; background: none; border: none; color: #78716c; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .nav-item i { font-size: 22px; }
+    .nav-item.active { color: #e11d48; }
+    .nav-post-wrap { position: relative; top: -18px; }
+    .nav-post-btn {
+      width: 62px; height: 62px; border-radius: 50%; border: 4px solid #fff;
+      background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+      color: #fff; font-size: 27px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.4); cursor: pointer;
+    }
+    .nav-post-label { font-size: 12.5px; font-weight: 700; color: #b45309; text-align: center; margin-top: 2px; }
+
+    /* ===== DRAWER & MODALS ===== */
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; }
+    .drawer-overlay.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -320px; width: 290px; height: 100%; background: #fffdf8;
+      z-index: 201; transition: 0.25s ease; padding: 18px; overflow-y: auto;
+    }
+    .drawer.open { right: 0; }
+    .drawer h3 {
+      font-family: 'Noto Serif Bengali', serif; font-size: 22px; color: var(--primary-dark);
+      border-bottom: 2px solid #f59e0b; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .menu-item {
+      display: flex; align-items: center; gap: 12px; padding: 13px; margin-bottom: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 13px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .menu-item i { width: 22px; color: #e11d48; text-align: center; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 300;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fffdf9; width: 100%; max-width: 470px; max-height: 90vh;
+      overflow-y: auto; border-radius: 20px; padding: 18px; position: relative;
+      border: 2px solid #f59e0b;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px; width: 38px; height: 38px;
+      border-radius: 50%; border: none; background: #fef3c7; color: #92400e;
+      font-size: 22px; font-weight: 700; cursor: pointer;
+    }
+    .modal-box h2 { font-family: 'Noto Serif Bengali', serif; font-size: 21px; color: #b45309; margin-bottom: 12px; padding-right: 40px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid #fcd34d; border-radius: 12px; font-size: 15px; outline: none;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+      cursor: pointer; background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%); color: #fff; margin-top: 6px;
+    }
+    .btn-secondary { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+    .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .share-link-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; color: #fff;
+    }
+    .share-wa { background: #16a34a; }
+    .share-fb { background: #1d4ed8; }
+    .share-tg { background: #0284c7; }
+    .share-x { background: #1c1917; }
+
+    .admin-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; scrollbar-width: none; }
+    .admin-tabs::-webkit-scrollbar { display: none; }
+    .admin-tab {
+      flex: 0 0 auto; padding: 8px 12px; border-radius: 12px; border: 1px solid #f59e0b;
+      background: #fef3c7; color: #92400e; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .admin-tab.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .footer-note { text-align: center; padding: 16px 10px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-box" onclick="renderFeed('সকলো')">
+      <img id="siteLogo" src="https://via.placeholder.com/80/ffffff/e11d48?text=জা" alt="জাপি">
+      <h1>জাপি ২০২৭</h1>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="সাহিত্য বিচাৰক..." onkeydown="if(event.key==='Enter') handleSearch()">
+      <i class="fa fa-search" onclick="handleSearch()"></i>
+    </div>
+    <button class="menu-btn" onclick="openDrawer()" title="মেনু"><i class="fa fa-ellipsis-v"></i></button>
+  </header>
+
+  <!-- Clean Hero Banner (NO TEXT OVER IMAGE) -->
+  <div class="banner-card">
+    <img id="siteBanner" class="banner-img" src="https://via.placeholder.com/600x210/d97706/ffffff?text=জাপি+২০২৭" alt="বেনাৰ">
+  </div>
+
+  <!-- Day Special Strip Below Banner -->
+  <div class="day-special">
+    <i class="fa fa-star"></i>
+    <span id="daySpecialText">আজিৰ বিশেষ বাৰ্তা...</span>
+  </div>
+
+  <!-- Category Buttons -->
+  <div class="cat-grid" id="categoryBar"></div>
+
+  <!-- Ad Slot -->
+  <div id="adSlotContainer"></div>
+
+  <!-- Feed -->
+  <main id="feedContainer"></main>
+
+  <div class="footer-note">
+    © ২০২৭ জাপি • অসমীয়া সাহিত্যৰ ডিজিটেল মঞ্চ
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="renderFeed('সকলো'); setActiveNav(this)">
+      <i class="fa fa-home"></i>
+      <span>হোম</span>
+    </button>
+    <button class="nav-item" onclick="openNoticePage(); setActiveNav(this)">
+      <i class="fa fa-bullhorn"></i>
+      <span>জাননী</span>
+    </button>
+    <div class="nav-post-wrap">
+      <button class="nav-post-btn" onclick="openPostModal()" title="পোষ্ট কৰক">
+        <i class="fa fa-plus"></i>
+      </button>
+      <div class="nav-post-label">পোষ্ট কৰক</div>
+    </div>
+    <button class="nav-item" onclick="openSavedModal(); setActiveNav(this)">
+      <i class="fa fa-bookmark"></i>
+      <span>সংৰক্ষিত</span>
+    </button>
+    <button class="nav-item" onclick="openProfileModal(); setActiveNav(this)">
+      <i class="fa fa-user-circle"></i>
+      <span>প্ৰফাইল</span>
+    </button>
+  </nav>
+
+  <!-- 3-Dot Drawer Menu -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <h3>জাপি ২০২৭ মেনু</h3>
+    <div class="menu-item" onclick="openProfileModal(); closeDrawer()"><i class="fa fa-user-circle"></i> মোৰ প্ৰফাইল আৰু আইডি কাৰ্ড</div>
+    <div class="menu-item" onclick="openNoticePage(); closeDrawer()"><i class="fa fa-bullhorn"></i> সম্পাদকীয় / বিশেষ জাননী</div>
+    <div class="menu-item" onclick="openHoroscopeModal(); closeDrawer()"><i class="fa fa-star"></i> দৈনিক ৰাশিফল</div>
+    <div class="menu-item" onclick="openDictionaryModal(); closeDrawer()"><i class="fa fa-book"></i> শব্দ-সাৰথি (অভিধান)</div>
+    <div class="menu-item" onclick="openQuizModal(); closeDrawer()"><i class="fa fa-question-circle"></i> প্ৰশ্ন-উত্তৰ (কুইজ)</div>
+    <div class="menu-item" onclick="openEbooksModal(); closeDrawer()"><i class="fa fa-file-pdf"></i> ই-বুক / PDF ভঁৰাল</div>
+    <div id="customButtonsContainer"></div>
+    <div class="menu-item" onclick="openInfoModal('services'); closeDrawer()"><i class="fa fa-briefcase"></i> আমাৰ সেৱাসমূহ</div>
+    <div class="menu-item" onclick="openInfoModal('about'); closeDrawer()"><i class="fa fa-info-circle"></i> আমাৰ বিষয়ে</div>
+    <div class="menu-item" onclick="openInfoModal('privacy'); closeDrawer()"><i class="fa fa-shield-alt"></i> গোপনীয়তা নিৰ্দেশনা</div>
+    <div class="menu-item" onclick="openInfoModal('contact'); closeDrawer()"><i class="fa fa-envelope"></i> যোগাযোগ</div>
+  </aside>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+<script>
+const STORAGE_KEY = 'japi_cloud_data';
+const USER_KEY = 'japi_user_2027';
+const SAVED_KEY = 'japi_saved_2027';
+
+const DEFAULT_CATEGORIES = ['সকলো', 'জনপ্ৰিয়', 'নৱবৰ্ষ ২০২৭', 'কবিতা', 'গল্প', 'প্ৰবন্ধ', 'উপন্যাস', 'ফটো', 'অন্যান্য', 'ই-বুক'];
+const DEFAULT_ZODIAC = [
+  ['মেষ','মন উৎসাহী থাকিব।'],
+  ['বৃষ','আৰ্থিক দিশত শুভ।'],
+  ['মিথুন','সাহিত্য চৰ্চাত মন বহিব।'],
+  ['কৰ্কট','পৰিয়ালৰ সৈতে সুন্দৰ সময়।'],
+  ['সিংহ','সৃষ্টিশীল কামত সন্মান বৃদ্ধি।'],
+  ['কন্যা','সতৰ্ক সিদ্ধান্তত লাভ।'],
+  ['তুলা','নতুন বন্ধু লাভ।'],
+  ['বৃশ্চিক','পৰিশ্ৰমৰ সুফল।'],
+  ['ধনু','লেখা-মেলাত শুভ।'],
+  ['মকৰ','নতুন দায়িত্ব লাভ।'],
+  ['কুম্ভ','মনত শান্তি থাকিব।'],
+  ['মীন','সৃজনশীল কামত সফলতা।']
+];
+const DEFAULT_CONFIG = {
+  logo: 'https://via.placeholder.com/80/ffffff/e11d48?text=জা',
+  banner: 'https://via.placeholder.com/600x210/d97706/ffffff?text=জাপি+২০২৭',
+  daySpecial: '',
+  upiId: 'yourupi@okaxis',
+  qrCode: 'https://via.placeholder.com/200/ffffff/000000?text=UPI+QR+CODE',
+  adHtml: '',
+  firebaseUrl: 'https://japi-megazne-default-rtdb.firebaseio.com',
+  customButtons: [],
+  services: '• অসমীয়া ই-বুক আৰু PDF প্ৰকাশন\n• ডিজিটেল কভাৰ ডিজাইন আৰু টাইপিং\n• সাহিত্যিকসকলৰ বাবে ৱেবছাইট আৰু ব্লগ ডিজাইন\n• লগো আৰু আমন্ত্ৰণ পত্ৰ নিৰ্মাণ',
+  about: 'জাপি হৈছে অসমীয়া সাহিত্য, কলা আৰু সংস্কৃতিৰ সংৰক্ষণ আৰু প্ৰচাৰৰ এখন আধুনিক ডিজিটেল মঞ্চ।',
+  privacy: 'আপোনাৰ প্ৰফাইলৰ তথ্য আৰু লেখাসমূহ সুৰক্ষিতভাৱে সংৰক্ষিত থাকে।',
+  contact: 'যিকোনো সহায়ৰ বাবে যোগাযোগ কৰক।\nস্থান: গুৱাহাটী, অসম।'
+};
+
+let localUser = JSON.parse(localStorage.getItem(USER_KEY)) || null;
+let savedPosts = JSON.parse(localStorage.getItem(SAVED_KEY)) || [];
+
+function loadLocalData() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY))
+    || JSON.parse(localStorage.getItem('japi_cloud_v6'))
+    || JSON.parse(localStorage.getItem('japi_cloud_v5'))
+    || JSON.parse(localStorage.getItem('japi_cloud_v4'))
+    || {
+      config: DEFAULT_CONFIG,
+      categories: DEFAULT_CATEGORIES,
+      zodiac: DEFAULT_ZODIAC,
+      dictionary: [
+        { word: 'অণুগল্প', meaning: 'অতি চমু আৰু তীক্ষ্ণ ভাবব্যঞ্জক গল্প।', example: 'তেওঁ এখন সুন্দৰ অণুগল্প লিখিছে।' }
+      ],
+      quizzes: [
+        {
+          question: '‘ৰসৰাজ’ বুলি কাক জনা যায়?',
+          options: ['লক্ষ্মীনাথ বেজবৰুৱা', 'জ্যোতিপ্ৰসাদ আগৰৱালা', 'হেমচন্দ্ৰ বৰুৱা', 'ভূপেন হাজৰিকা'],
+          correctIndex: 0
+        }
+      ],
+      serialCounter: 1001,
+      notices: [
+        {
+          id: 'n1',
+          title: 'জাপি ২০২৭লৈ সকলোকে স্বাগতম!',
+          text: 'আগন্তুক নৱবৰ্ষ ২০২৭ৰ আন্তৰিক শুভেচ্ছা। এতিয়াৰ পৰা আপোনালোকে যিকোনো দীঘলীয়া গল্প, উপন্যাস বা প্ৰবন্ধ ‘জাপি’ত প্ৰকাশ কৰিব পাৰিব।',
+          image: '',
+          date: new Date().toLocaleDateString('as-IN')
+        }
+      ],
+      posts: [
+        {
+          id: 'p1',
+          authorId: 'JP-1000',
+          authorName: 'মন্টু কুমাৰ দাস',
+          authorPhoto: 'https://via.placeholder.com/80/e11d48/ffffff?text=ম',
+          authorMember: true,
+          pinned: true,
+          category: 'নৱবৰ্ষ ২০২৭',
+          title: 'নৱবৰ্ষ ২০২৭ৰ আন্তৰিক শুভেচ্ছা',
+          text: 'আগন্তুক ২০২৭ নৱবৰ্ষৰ হিয়াভৰা শুভেচ্ছা জ্ঞাপন কৰিলোঁ!\nআহক, নতুন বছৰত অসমীয়া ভাষা আৰু সাহিত্যক ডিজিটেল জগতত আৰু অধিক উজ্জ্বল কৰি তোলোঁ।',
+          image: '',
+          createdAt: new Date().toISOString(),
+          likes: [],
+          shares: 5,
+          comments: []
+        }
+      ],
+      ebooks: [],
+      pendingMembers: [],
+      approvedMembers: {}
+    };
+}
+
+let state = loadLocalData();
+
+function readImageFile(inputId, callback) {
+  const file = document.getElementById(inputId)?.files?.[0];
+  if (!file) return callback('');
+  const reader = new FileReader();
+  reader.onload = e => callback(e.target.result);
+  reader.readAsDataURL(file);
+}
+
+/* ================= FIREBASE REALTIME REST SYNC ================= */
+function getFbUrl() {
+  let url = (state.config.firebaseUrl || DEFAULT_CONFIG.firebaseUrl || '').trim();
+  if (!url) return '';
+  if (url.endsWith('/')) url = url.slice(0, -1);
+  return url + '/japi_data.json';
+}
+
+async function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (localUser) localStorage.setItem(USER_KEY, JSON.stringify(localUser));
+  localStorage.setItem(SAVED_KEY, JSON.stringify(savedPosts));
+
+  const fbUrl = getFbUrl();
+  if (fbUrl) {
+    try {
+      await fetch(fbUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      });
+    } catch (err) {}
+  }
+}
+
+async function loadFromFirebase() {
+  const fbUrl = getFbUrl();
+  if (!fbUrl) return;
+  try {
+    const res = await fetch(fbUrl);
+    const cloudData = await res.json();
+    if (cloudData && typeof cloudData === 'object') {
+      state = {
+        ...state,
+        ...cloudData,
+        config: { ...DEFAULT_CONFIG, ...(cloudData.config || {}) },
+        zodiac: Array.isArray(cloudData.zodiac) && cloudData.zodiac.length ? cloudData.zodiac : DEFAULT_ZODIAC,
+        dictionary: Array.isArray(cloudData.dictionary) ? cloudData.dictionary : state.dictionary,
+        quizzes: Array.isArray(cloudData.quizzes) ? cloudData.quizzes : state.quizzes
+      };
+      if (localUser && state.approvedMembers && state.approvedMembers[localUser.id]) {
+        localUser.isMember = true;
+        localUser.memberExpiry = state.approvedMembers[localUser.id];
+        localStorage.setItem(USER_KEY, JSON.stringify(localUser));
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshUI();
+    }
+  } catch (err) {}
+}
+
+/* ================= INITIALIZE & UI ================= */
+function refreshUI() {
+  document.getElementById('siteLogo').src = state.config.logo || DEFAULT_CONFIG.logo;
+  document.getElementById('siteBanner').src = state.config.banner || DEFAULT_CONFIG.banner;
+  setAutoDaySpecial();
+  renderCategories();
+  renderCustomButtons();
+  renderAds();
+  renderFeed(activeFilter);
+}
+
+function initApp() {
+  refreshUI();
+  loadFromFirebase().then(() => {
+    const sharedPostId = new URLSearchParams(window.location.search).get('post');
+    if (sharedPostId) openReadMore(sharedPostId);
+  });
+  setInterval(() => { if (getFbUrl()) loadFromFirebase(); }, 18000);
+}
+
+function setAutoDaySpecial() {
+  const custom = (state.config.daySpecial || '').trim();
+  if (custom) {
+    document.getElementById('daySpecialText').textContent = custom;
+    return;
+  }
+  const now = new Date();
+  const d = now.getDate(), m = now.getMonth() + 1;
+  let msg = '';
+  if (d === 1 && m === 1) msg = 'আজি ১ জানুৱাৰী — ইংৰাজী নৱবৰ্ষ ২০২৭ৰ আন্তৰিক শুভেচ্ছা জ্ঞাপন কৰিলোঁ!';
+  else if (m === 12 && d === 31) msg = 'আজি ৩১ ডিচেম্বৰ — ২০২৬ক বিদায় আৰু ২০২৭ক আদৰণিৰ শুভেচ্ছা!';
+  else msg = `আজিৰ তাৰিখ: ${d}/${m}/${now.getFullYear()} • জাপি ২০২৭ত আপোনাক স্বাগতম!`;
+  document.getElementById('daySpecialText').textContent = msg;
+}
+
+function setActiveNav(el) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function renderCategories() {
+  document.getElementById('categoryBar').innerHTML = (state.categories || DEFAULT_CATEGORIES).map(c => `
+    <button class="cat-btn ${activeFilter===c?'active':''}" onclick="selectCategory('${c}', this)">${c}</button>
+  `).join('');
+}
+
+function selectCategory(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (cat === 'ই-বুক') openEbooksModal();
+  else renderFeed(cat);
+}
+
+function renderAds() {
+  const el = document.getElementById('adSlotContainer');
+  el.innerHTML = (state.config.adHtml || '').trim() ? `<div class="ad-card">${state.config.adHtml}</div>` : '';
+}
+
+function renderCustomButtons() {
+  document.getElementById('customButtonsContainer').innerHTML = (state.config.customButtons || []).map(b => `
+    <div class="menu-item" onclick="window.open('${b.url}','_blank'); closeDrawer()"><i class="fa fa-link"></i> ${b.label}</div>
+  `).join('');
+}
+
+/* ================= FEED (NO SERIAL NO ON POST, BIG COLORED TITLE, JUSTIFIED) ================= */
+let activeFilter = 'সকলো';
+const PREVIEW_LIMIT = 240;
+
+function getPostScore(p) {
+  return (p.likes?.length || 0) * 2 + (p.comments?.length || 0) * 3 + (p.shares || 0);
+}
+
+function renderFeed(filter = 'সকলো') {
+  activeFilter = filter;
+  const container = document.getElementById('feedContainer');
+  let filtered = [...(state.posts || [])];
+
+  if (filter === 'জনপ্ৰিয়') {
+    filtered.sort((a, b) => getPostScore(b) - getPostScore(a));
+  } else {
+    filtered.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+    if (filter !== 'সকলো') filtered = filtered.filter(p => p.category === filter);
+  }
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="post-card" style="padding:26px;text-align:center;color:#777;">এই শিতানত এতিয়াও কোনো পোষ্ট নাই।</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(p => {
+    const likes = p.likes || [];
+    const comments = p.comments || [];
+    const hasLiked = localUser && likes.includes(localUser.id);
+    const isSaved = savedPosts.includes(p.id);
+    const dateStr = new Date(p.createdAt).toLocaleDateString('as-IN');
+    const fullText = p.text || '';
+    const isLong = fullText.length > PREVIEW_LIMIT;
+    const displayText = isLong ? fullText.slice(0, PREVIEW_LIMIT) + '...' : fullText;
+    const titleText = (p.title || '').trim();
+
+    return `
+      <article class="post-card ${p.pinned?'pinned':''}">
+        ${p.pinned ? `<div class="pin-banner"><i class="fa fa-thumbtack"></i> এডমিনে পিন কৰা বিশেষ পোষ্ট</div>` : ''}
+        <div class="post-head">
+          <img class="avatar" src="${p.authorPhoto || 'https://via.placeholder.com/80/d97706/fff?text=জ'}" onclick="openAuthorModal('${p.authorId}')">
+          <div class="post-author-info" onclick="openAuthorModal('${p.authorId}')">
+            <div class="post-author-name">
+              ${p.authorName}
+              ${p.authorMember ? `<span class="member-badge"><i class="fa fa-check-circle"></i> সদস্য</span>` : ''}
+            </div>
+            <div class="post-meta">${dateStr}</div>
+          </div>
+          <span class="post-tag">${p.category}</span>
+        </div>
+        ${titleText ? `<div class="post-title">${titleText}</div>` : ''}
+        <div class="post-body">${displayText}</div>
+        ${isLong ? `<button class="read-more-btn" onclick="openReadMore('${p.id}')"><i class="fa fa-book-open"></i> আৰু পঢ়ক (সম্পূৰ্ণ লেখা)...</button>` : ''}
+        ${p.image ? `<img class="post-img" src="${p.image}">` : ''}
+        <div class="post-stats">
+          <span><i class="fa fa-thumbs-up" style="color:#e11d48"></i> ${likes.length} লাইক</span>
+          <span>${comments.length} কমেন্ট • ${p.shares || 0} শ্বেয়াৰ</span>
+        </div>
+        <div class="post-actions">
+          <button class="act-btn ${hasLiked?'liked':''}" onclick="toggleLike('${p.id}')"><i class="fa${hasLiked?'s':'r'} fa-thumbs-up"></i> লাইক</button>
+          <button class="act-btn" onclick="document.getElementById('cbox-${p.id}').classList.toggle('open')"><i class="far fa-comment"></i> কমেন্ট</button>
+          <button class="act-btn ${isSaved?'saved':''}" onclick="toggleSave('${p.id}')"><i class="fa${isSaved?'s':'r'} fa-bookmark"></i> ${isSaved?'ছেভ':'ছেভ'}</button>
+          <button class="act-btn" onclick="sharePost('${p.id}')"><i class="fa fa-share"></i> শ্বেয়াৰ</button>
+        </div>
+        <div class="comments-box" id="cbox-${p.id}">
+          ${comments.map(c => `
+            <div class="comment-item">
+              <div class="comment-author">${c.author}</div>
+              <div>${c.text}</div>
+              ${(c.replies||[]).map(r => `<div class="reply-item"><strong>${r.author}:</strong> ${r.text}</div>`).join('')}
+              <div class="comment-form">
+                <input type="text" id="reply-${c.id}" placeholder="ৰিপ্লাই লিখক...">
+                <button onclick="addReply('${p.id}','${c.id}')">উত্তৰ</button>
+              </div>
+            </div>
+          `).join('')}
+          <div class="comment-form">
+            <input type="text" id="cinput-${p.id}" placeholder="আপোনাৰ কমেন্ট লিখক...">
+            <button onclick="addComment('${p.id}')">পোষ্ট</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function openAuthorModal(authorId) {
+  const authorPosts = (state.posts || []).filter(p => p.authorId === authorId);
+  if (!authorPosts.length) return;
+  const first = authorPosts[0];
+  openModal(`
+    <div style="text-align:center;margin-bottom:12px;">
+      <img src="${first.authorPhoto || 'https://via.placeholder.com/80/d97706/fff?text=জ'}" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;">
+      <h2 style="padding-right:0;margin-top:6px;">${first.authorName}</h2>
+      <div style="font-size:14px;color:#57534e;">মুঠ লেখা: ${authorPosts.length}</div>
+    </div>
+    ${authorPosts.map(p => `
+      <div style="border:1px solid #fcd34d;background:#fff;padding:11px;border-radius:12px;margin-bottom:8px;cursor:pointer;" onclick="openReadMore('${p.id}')">
+        <strong style="color:#9f1239;font-size:16px;">${p.title || p.category}</strong> • <span style="font-size:12.5px;color:#666;">${new Date(p.createdAt).toLocaleDateString('as-IN')}</span>
+        <div style="font-size:15px;margin-top:4px;text-align:justify;">${(p.text || '').slice(0, 110)}...</div>
+      </div>
+    `).join('')}
+  `);
+}
+
+let currentReadSize = 19;
+function changeReadSize(delta) {
+  currentReadSize = Math.max(15, Math.min(28, currentReadSize + delta));
+  document.documentElement.style.setProperty('--read-size', currentReadSize + 'px');
+}
+
+function openReadMore(postId) {
+  const p = (state.posts || []).find(x => x.id === postId);
+  if (!p) return;
+  openModal(`
+    <div class="progress-track"><div class="progress-fill" id="readProgress"></div></div>
+    <div class="read-controls">
+      <span style="font-size:13.5px;color:#666;margin-right:auto;">${p.authorName} • ${p.category}</span>
+      <button class="rc-btn" onclick="changeReadSize(-2)">A-</button>
+      <button class="rc-btn" onclick="changeReadSize(2)">A+</button>
+    </div>
+    ${p.title ? `<div class="full-read-title">${p.title}</div>` : ''}
+    ${p.image ? `<img src="${p.image}" style="width:100%;border-radius:12px;margin-bottom:12px;">` : ''}
+    <div class="full-read-body">${p.text}</div>
+    <button class="btn btn-secondary" style="margin-top:16px;" onclick="closeModal()">বন্ধ কৰক</button>
+  `);
+  const box = document.getElementById('modalContent');
+  box.onscroll = () => {
+    const max = box.scrollHeight - box.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.round((box.scrollTop / max) * 100)) : 100;
+    const bar = document.getElementById('readProgress');
+    if (bar) bar.style.width = pct + '%';
+  };
+}
+
+/* ================= DESIGNED SEPARATE ADMIN NOTICE / EDITORIAL PAGE ================= */
+function openNoticePage() {
+  const list = state.notices || [];
+  openModal(`
+    <div class="page-hero">
+      <i class="fa fa-bullhorn"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">সম্পাদকীয় ও বিশেষ জাননী</h2>
+      <div style="font-size:13.5px;color:#78350f;">জাপি ২০২৭ৰ আনুষ্ঠানিক ঘোষণা</div>
+    </div>
+    ${list.length ? list.map(n => `
+      <div class="page-card">
+        <div style="font-size:20px;font-weight:700;color:#9f1239;margin-bottom:4px;">${n.title}</div>
+        <div style="font-size:12.5px;color:#78716c;margin-bottom:8px;">${n.date}</div>
+        ${n.image ? `<img src="${n.image}" style="width:100%;border-radius:12px;margin-bottom:10px;">` : ''}
+        <div>${n.text}</div>
+      </div>
+    `).join('') : '<p style="color:#666;">বৰ্তমান কোনো জাননী নাই।</p>'}
+  `);
+}
+
+/* ================= INTERACTIONS ================= */
+async function toggleLike(id) {
+  if (!localUser) return openProfileModal('লাইক দিবলৈ প্ৰথমে নিজৰ প্ৰফাইল ছেভ কৰক।');
+  const p = state.posts.find(x => x.id === id);
+  if (!p.likes) p.likes = [];
+  const idx = p.likes.indexOf(localUser.id);
+  if (idx === -1) p.likes.push(localUser.id);
+  else p.likes.splice(idx, 1);
+  renderFeed(activeFilter);
+  await saveState();
+}
+
+function toggleSave(id) {
+  const idx = savedPosts.indexOf(id);
+  if (idx === -1) savedPosts.push(id);
+  else savedPosts.splice(idx, 1);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(savedPosts));
+  renderFeed(activeFilter);
+}
+
+async function addComment(id) {
+  if (!localUser) return openProfileModal('কমেন্ট কৰিবলৈ প্ৰফাইল ছেভ কৰক।');
+  const val = document.getElementById(`cinput-${id}`).value.trim();
+  if (!val) return;
+  const p = state.posts.find(x => x.id === id);
+  if (!p.comments) p.comments = [];
+  p.comments.push({ id: 'c'+Date.now(), author: localUser.name, text: val, replies: [] });
+  renderFeed(activeFilter);
+  document.getElementById(`cbox-${id}`).classList.add('open');
+  await saveState();
+}
+
+async function addReply(pid, cid) {
+  if (!localUser) return openProfileModal('ৰিপ্লাই দিবলৈ প্ৰফাইল ছেভ কৰক।');
+  const val = document.getElementById(`reply-${cid}`).value.trim();
+  if (!val) return;
+  const c = state.posts.find(x => x.id === pid).comments.find(x => x.id === cid);
+  if (!c.replies) c.replies = [];
+  c.replies.push({ author: localUser.name, text: val });
+  renderFeed(activeFilter);
+  document.getElementById(`cbox-${pid}`).classList.add('open');
+  await saveState();
+}
+
+function getPostShareUrl(postId) {
+  const base = window.location.href.split('#')[0].split('?')[0];
+  return `${base}?post=${encodeURIComponent(postId)}`;
+}
+
+async function sharePost(id) {
+  const p = (state.posts || []).find(x => x.id === id);
+  if (!p) return;
+  p.shares = (p.shares || 0) + 1;
+  renderFeed(activeFilter);
+  saveState();
+
+  const shareUrl = getPostShareUrl(id);
+  const heading = p.title ? `${p.title} — ` : '';
+  const shareText = `${heading}${p.authorName} (${p.category}) — ${p.text.slice(0, 180)}...`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `জাপি ২০২৭ • ${p.title || p.authorName}`, text: shareText, url: shareUrl });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  openShareModal(shareUrl, shareText);
+}
+
+function openShareModal(shareUrl, shareText) {
+  const encText = encodeURIComponent(`${shareText}\n${shareUrl}`);
+  const encUrl = encodeURIComponent(shareUrl);
+  openModal(`
+    <h2>পোষ্ট শ্বেয়াৰ কৰক</h2>
+    <div class="share-grid">
+      <a class="share-link-btn share-wa" href="https://wa.me/?text=${encText}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a class="share-link-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encUrl}" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
+      <a class="share-link-btn share-tg" href="https://t.me/share/url?url=${encUrl}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> Telegram</a>
+      <a class="share-link-btn share-x" href="https://twitter.com/intent/tweet?text=${encText}" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
+    </div>
+    <div class="form-group">
+      <label>পোষ্টৰ লিংক</label>
+      <input type="text" id="shareLinkBox" value="${shareUrl}" readonly>
+    </div>
+    <button class="btn btn-secondary" onclick="copyShareLink()">লিংক কপি কৰক</button>
+  `);
+}
+
+function copyShareLink() {
+  const box = document.getElementById('shareLinkBox');
+  if (!box) return;
+  navigator.clipboard?.writeText(box.value).catch(() => {});
+  box.select();
+  alert('লিংক কপি কৰা হ’ল!');
+}
+
+/* ================= MEMBERSHIP & DIGITAL ID CARD ================= */
+function canUserPost() {
+  if (!localUser) return { ok: false, reason: 'no_profile' };
+  const cloudExpiry = state.approvedMembers && state.approvedMembers[localUser.id];
+  if (cloudExpiry && new Date(cloudExpiry) > new Date()) return { ok: true };
+  if (localUser.isMember && new Date(localUser.memberExpiry) > new Date()) return { ok: true };
+  const days = Math.floor((Date.now() - new Date(localUser.joinedAt).getTime()) / (1000*60*60*24));
+  return days >= 30 ? { ok: false, reason: 'expired' } : { ok: true };
+}
+
+function openPostModal() {
+  const chk = canUserPost();
+  if (!chk.ok) return chk.reason === 'no_profile' ? openProfileModal('পোষ্ট কৰিবলৈ প্ৰথমে নাম আৰু ফটো ছেভ কৰক।') : openSubscriptionAlert();
+  const cats = (state.categories || DEFAULT_CATEGORIES).filter(c => c !== 'সকলো' && c !== 'জনপ্ৰিয়' && c !== 'ই-বুক');
+  openModal(`
+    <h2>নতুন পোষ্ট লিখক</h2>
+    <div class="form-group"><label>শিতান</label><select id="postCat">${cats.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+    <div class="form-group"><label>লেখাৰ শিৰোনাম</label><input type="text" id="postTitle" placeholder="শিৰোনাম লিখক..."></div>
+    <div class="form-group"><label>আপোনাৰ লেখা (যিমানেই দীঘল হয় লিখক)</label><textarea id="postText" rows="7" placeholder="ইয়াত লিখক..."></textarea></div>
+    <div class="form-group"><label>ফটো (ঐচ্ছিক)</label><input type="file" id="postImgFile" accept="image/*"></div>
+    <button class="btn" onclick="submitPost()">পোষ্ট প্ৰকাশ কৰক</button>
+  `);
+}
+
+function submitPost() {
+  const cat = document.getElementById('postCat').value;
+  const title = document.getElementById('postTitle').value.trim();
+  const text = document.getElementById('postText').value.trim();
+  const file = document.getElementById('postImgFile').files[0];
+  if (!text && !file) return alert('লেখা বা ফটো যোগ কৰক।');
+  const finish = async (img) => {
+    const isMem = (state.approvedMembers && state.approvedMembers[localUser.id] && new Date(state.approvedMembers[localUser.id]) > new Date()) ||
+                  (localUser.isMember && new Date(localUser.memberExpiry) > new Date());
+    state.posts.unshift({
+      id: 'p'+Date.now(), authorId: localUser.id, authorName: localUser.name,
+      authorPhoto: localUser.photo, authorMember: isMem, pinned: false,
+      category: cat, title, text, image: img || '', createdAt: new Date().toISOString(), likes: [], shares: 0, comments: []
+    });
+    closeModal();
+    renderFeed('সকলো');
+    await saveState();
+  };
+  if (file) { const r = new FileReader(); r.onload = e => finish(e.target.result); r.readAsDataURL(file); } else finish('');
+}
+
+function openSubscriptionAlert() {
+  openModal(`
+    <h2>সদস্যতা নবীকৰণ</h2>
+    <p style="font-size:15px;">আপোনাৰ ৩০ দিনৰ বিনামূলীয়া সময় সমাপ্ত হৈছে। পোষ্ট কৰিবলৈ সদস্যতা লওক:</p>
+    <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:14px;padding:12px;margin:10px 0;text-align:center;">
+      <div style="font-size:22px;font-weight:700;color:#b45309;">₹১৯৯ / ৩ মাহ</div>
+      <div style="font-size:14.5px;margin:6px 0;">ক্ৰমিক নং: <strong>${localUser.id}</strong></div>
+      <img src="${state.config.qrCode}" style="width:150px;height:150px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;">
+      <div style="font-size:14.5px;margin-top:6px;">UPI ID: <strong>${state.config.upiId}</strong></div>
+    </div>
+    <div class="form-group"><label>Transaction ID / UTR</label><input type="text" id="txnRef"></div>
+    <button class="btn btn-success" onclick="submitMembershipRequest()">অনুমোদনৰ বাবে পঠাওক</button>
+  `);
+}
+
+async function submitMembershipRequest() {
+  const txn = document.getElementById('txnRef').value.trim();
+  if (!txn) return alert('Transaction ID দিয়ক।');
+  if (!state.pendingMembers) state.pendingMembers = [];
+  state.pendingMembers.push({ id: localUser.id, name: localUser.name, txnRef: txn, date: new Date().toLocaleDateString('as-IN') });
+  closeModal();
+  await saveState();
+  alert('অনুৰোধ পঠিওৱা হ’ল! এডমিনে অনুমোদন কৰিলেই আপোনাৰ প্ৰফাইলত "সদস্য" বেজ আৰু ডিজিটেল আইডি কাৰ্ড আহিব।');
+}
+
+function openProfileModal(notice='') {
+  const u = localUser;
+  const exp = u && ((state.approvedMembers && state.approvedMembers[u.id]) || u.memberExpiry);
+  const isMem = exp && new Date(exp) > new Date();
+  openModal(`
+    <h2>মোৰ প্ৰফাইল</h2>
+    ${notice ? `<p style="color:#b45309;font-size:15px;font-weight:600;margin-bottom:8px;">${notice}</p>` : ''}
+    ${isMem ? `
+      <div style="background:#dcfce7;color:#15803d;padding:9px;border-radius:10px;font-size:14.5px;margin-bottom:8px;">
+        ✓ <strong>সদস্য</strong> • ম্যাদ আছে: <strong>${new Date(exp).toLocaleDateString('as-IN')}</strong>
+      </div>
+      <button class="btn btn-secondary" onclick="openDigitalIdCard()" style="margin-bottom:10px;"><i class="fa fa-id-card"></i> মোৰ ডিজিটেল আইডি কাৰ্ড চাওক</button>
+    ` : ''}
+    ${u ? `<div style="background:#fffbeb;border:1px solid #fcd34d;padding:9px 12px;border-radius:10px;font-size:15.5px;margin-bottom:10px;"><strong>ক্ৰমিক নং:</strong> ${u.id}</div>` : ''}
+    <div class="form-group"><label>নাম</label><input type="text" id="profName" value="${u?u.name:''}"></div>
+    <div class="form-group"><label>প্ৰফাইল ফটো</label><input type="file" id="profPhotoFile" accept="image/*"></div>
+    <button class="btn" onclick="saveProfile()">ছেভ কৰক</button>
+  `);
+}
+
+function openDigitalIdCard() {
+  const u = localUser;
+  const exp = (state.approvedMembers && state.approvedMembers[u.id]) || u.memberExpiry;
+  openModal(`
+    <h2>মোৰ ডিজিটেল সদস্য কাৰ্ড</h2>
+    <div class="id-card">
+      <div style="font-size:12.5px;letter-spacing:1px;color:#fef08a;">জাপি ২০২৭ • সন্মানীয় সদস্য</div>
+      <img src="${u.photo}">
+      <h3>${u.name}</h3>
+      <div class="id-no">ক্ৰমিক নং: ${u.id}</div>
+      <div style="font-size:14px;margin-top:6px;">ম্যাদ আছে: <strong>${new Date(exp).toLocaleDateString('as-IN')}</strong> লৈকে</div>
+      <div style="font-size:12px;margin-top:8px;opacity:0.9;">অসমীয়া সাহিত্যৰ ডিজিটেল মঞ্চ</div>
+    </div>
+    <button class="btn btn-secondary" onclick="window.print()">প্ৰিণ্ট / স্ক্ৰীণশ্বট লওক</button>
+  `);
+}
+
+function saveProfile() {
+  const name = document.getElementById('profName').value.trim();
+  const file = document.getElementById('profPhotoFile').files[0];
+  if (!name) return alert('নাম লিখক।');
+  const finish = async (photo) => {
+    if (!localUser) {
+      localUser = {
+        id: 'JP-' + (state.serialCounter++),
+        name,
+        photo: photo || 'https://via.placeholder.com/80/d97706/fff?text=' + name.charAt(0),
+        joinedAt: new Date().toISOString(),
+        isMember: false,
+        memberExpiry: null
+      };
+    } else {
+      localUser.name = name;
+      if (photo) localUser.photo = photo;
+    }
+    closeModal();
+    await saveState();
+    alert(`প্ৰফাইল ছেভ হ’ল! ক্ৰমিক নং: ${localUser.id}`);
+  };
+  if (file) { const r = new FileReader(); r.onload = e => finish(e.target.result); r.readAsDataURL(file); } else finish(localUser?localUser.photo:'');
+}
+
+function openSavedModal() {
+  const saved = (state.posts || []).filter(p => savedPosts.includes(p.id));
+  openModal(`<h2>সংৰক্ষিত লেখাসমূহ</h2>${saved.length ? saved.map(p=>`<div class="page-card" style="cursor:pointer;" onclick="openReadMore('${p.id}')"><strong style="color:#9f1239;">${p.title || p.authorName}</strong><br><span style="font-size:13px;color:#666;">${p.authorName} • ${p.category}</span><br>${p.text.slice(0,100)}...</div>`).join('') : '<p style="color:#666;">কোনো সংৰক্ষিত লেখা নাই।</p>'}`);
+}
+
+function openHoroscopeModal() {
+  const list = state.zodiac || DEFAULT_ZODIAC;
+  openModal(`
+    <div class="page-hero">
+      <i class="fa fa-star"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">দৈনিক ৰাশিফল</h2>
+      <div style="font-size:13.5px;color:#78350f;">বাৰটা ৰাশিৰ আজিৰ ভৱিষ্যদ্বাণী</div>
+    </div>
+    ${list.map(([r,t])=>`<div class="page-card" style="padding:11px 14px;margin-bottom:8px;font-size:16px;"><strong style="color:#b45309;">${r} ৰাশি:</strong> ${t}</div>`).join('')}
+  `);
+}
+
+function openDictionaryModal() {
+  const list = state.dictionary || [];
+  openModal(`
+    <div class="page-hero">
+      <i class="fa fa-book"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">শব্দ-সাৰথি (অভিধান)</h2>
+    </div>
+    <div class="form-group"><input type="text" id="dictSearchInput" placeholder="অসমীয়া শব্দ বিচাৰক..." oninput="renderDictionaryResults()"></div>
+    <div id="dictResults">${renderDictionaryHtml(list)}</div>
+  `);
+}
+function renderDictionaryHtml(list) {
+  if (!list.length) return '<p style="color:#666;">কোনো শব্দ পোৱা নগ’ল।</p>';
+  return list.map(d => `
+    <div class="page-card" style="padding:12px;margin-bottom:9px;font-size:16px;">
+      <strong style="color:#9f1239;font-size:18px;">${d.word}</strong>
+      <div style="margin-top:4px;">${d.meaning}</div>
+      ${d.example ? `<div style="font-size:14px;color:#57534e;margin-top:5px;"><em>উদাহৰণ: ${d.example}</em></div>` : ''}
+    </div>
+  `).join('');
+}
+function renderDictionaryResults() {
+  const q = (document.getElementById('dictSearchInput')?.value || '').trim().toLowerCase();
+  const list = (state.dictionary || []).filter(d => (d.word || '').toLowerCase().includes(q) || (d.meaning || '').toLowerCase().includes(q));
+  const el = document.getElementById('dictResults');
+  if (el) el.innerHTML = renderDictionaryHtml(list);
+}
+
+function openQuizModal() {
+  const list = state.quizzes || [];
+  if (!list.length) return openModal('<h2>প্ৰশ্ন-উত্তৰ (কুইজ)</h2><p style="color:#666;">বৰ্তমান কোনো কুইজ নাই।</p>');
+  openModal(`
+    <div class="page-hero">
+      <i class="fa fa-question-circle"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">প্ৰশ্ন-উত্তৰ (কুইজ)</h2>
+    </div>
+    ${list.map((q, qi) => `
+      <div class="page-card" style="padding:12px;">
+        <p style="font-size:17px;margin-bottom:8px;color:#9f1239;"><strong>${qi+1}. ${q.question}</strong></p>
+        ${(q.options||[]).map((opt, oi) => `
+          <button class="btn btn-secondary" onclick="alert(${oi===q.correctIndex ? `'সঠিক উত্তৰ! ${q.options[q.correctIndex]}'` : `'ভুল উত্তৰ! শুদ্ধ উত্তৰ: ${q.options[q.correctIndex]}'`})">${opt}</button>
+        `).join('')}
+      </div>
+    `).join('')}
+  `);
+}
+
+function openEbooksModal() {
+  const list = state.ebooks || [];
+  openModal(`
+    <div class="page-hero">
+      <i class="fa fa-file-pdf"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">ই-বুক / PDF ভঁৰাল</h2>
+    </div>
+    ${list.length ? list.map(b=>`<div class="page-card" style="padding:12px;"><strong>${b.title}</strong> — ₹${b.price}<br><a href="${b.link}" target="_blank" class="btn" style="display:inline-block;width:auto;padding:7px 16px;font-size:14.5px;text-decoration:none;margin-top:8px;">ক্ৰয় / ডাউনলোড</a></div>`).join('') : '<p style="color:#666;">এতিয়াও কোনো ই-বুক নাই।</p>'}
+  `);
+}
+
+function openInfoModal(type) {
+  const meta = {
+    services: { title: 'আমাৰ সেৱাসমূহ', icon: 'fa-briefcase' },
+    about: { title: 'আমাৰ বিষয়ে', icon: 'fa-info-circle' },
+    privacy: { title: 'গোপনীয়তা নিৰ্দেশনা', icon: 'fa-shield-alt' },
+    contact: { title: 'যোগাযোগ', icon: 'fa-envelope' }
+  }[type];
+  openModal(`
+    <div class="page-hero">
+      <i class="fa ${meta.icon}"></i>
+      <h2 style="padding-right:0;margin-bottom:2px;">${meta.title}</h2>
+    </div>
+    <div class="page-card">${state.config[type]}</div>
+  `);
+}
+
+/* ================= SECRET ADMIN LOGIN (admin123 / 1234) ================= */
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (q === 'admin123') {
+    document.getElementById('searchInput').value = '';
+    openAdminLoginModal();
+    return;
+  }
+  const f = (state.posts || []).filter(p => (p.text||'').includes(q) || (p.title||'').includes(q) || (p.authorName||'').includes(q));
+  const old = state.posts; state.posts = f; renderFeed('সকলো'); state.posts = old;
+}
+
+function openAdminLoginModal() {
+  openModal(`
+    <h2>এডমিন প্ৰৱেশ</h2>
+    <div class="form-group">
+      <label>এডমিন পাছৱৰ্ড দিয়ক</label>
+      <input type="password" id="adminPassInput" placeholder="পাছৱৰ্ড লিখক..." onkeydown="if(event.key==='Enter') verifyAdminPass()">
+    </div>
+    <button class="btn" onclick="verifyAdminPass()">প্ৰৱেশ কৰক</button>
+  `);
+  setTimeout(() => document.getElementById('adminPassInput')?.focus(), 100);
+}
+
+function verifyAdminPass() {
+  if (document.getElementById('adminPassInput').value.trim() === '1234') openAdminPanel('members');
+  else alert('ভুল পাছৱৰ্ড! পুনৰ চেষ্টা কৰক।');
+}
+
+/* ================= FULL ADMIN PANEL (BULK PASTE + DIRECT FILE/LINK) ================= */
+function openAdminPanel(tab='members') {
+  let body = '';
+  if (tab === 'members') {
+    body = `
+      <div class="form-group"><label>ক্ৰমিক নং (যেনে: JP-1001)</label><input type="text" id="approveId" placeholder="JP-1001"></div>
+      <button class="btn btn-success" onclick="approveMemberById()">৩ মাহৰ বাবে সদস্য হিচাপে Approve কৰক</button>
+      <div style="margin-top:10px;">
+        ${(state.pendingMembers||[]).map((m,i)=>`
+          <div style="border:1px solid #fcd34d;padding:8px;border-radius:10px;margin-bottom:6px;font-size:14px;">
+            <strong>${m.name}</strong> (${m.id}) • TXN: ${m.txnRef} (${m.date})
+            <button class="btn btn-success" style="padding:5px;font-size:13px;" onclick="approvePending(${i})">Approve</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (tab === 'notices') {
+    body = `
+      <div class="form-group"><label>জাননী বা সম্পাদকীয় শিৰোনাম</label><input type="text" id="ntTitle"></div>
+      <div class="form-group"><label>সম্পূৰ্ণ বিবৰণ</label><textarea id="ntText" rows="4"></textarea></div>
+      <div class="form-group"><label>ফটো লিংক (ঐচ্ছিক)</label><input type="text" id="ntImg" placeholder="https://..."></div>
+      <div class="form-group"><label>বা ডাইৰেক্ট ফটো আপলোড কৰক</label><input type="file" id="ntImgFile" accept="image/*"></div>
+      <button class="btn" onclick="addAdminNotice()">সুকীয়া পেজত প্ৰকাশ কৰক</button>
+      <div style="margin-top:10px;">
+        ${(state.notices||[]).map((n,i)=>`
+          <div style="border:1px solid #eee;padding:7px;border-radius:8px;margin-bottom:6px;font-size:14px;">
+            <strong>${n.title}</strong>
+            <button class="btn btn-danger" style="padding:4px;font-size:12px;" onclick="deleteNotice(${i})">মুচক</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (tab === 'pages') {
+    body = `
+      <div class="form-group"><label>আমাৰ সেৱাসমূহ</label><textarea id="pgServices" rows="3">${state.config.services||''}</textarea></div>
+      <div class="form-group"><label>আমাৰ বিষয়ে</label><textarea id="pgAbout" rows="3">${state.config.about||''}</textarea></div>
+      <div class="form-group"><label>গোপনীয়তা নিৰ্দেশনা</label><textarea id="pgPrivacy" rows="3">${state.config.privacy||''}</textarea></div>
+      <div class="form-group"><label>যোগাযোগ</label><textarea id="pgContact" rows="3">${state.config.contact||''}</textarea></div>
+      <button class="btn" onclick="saveAdminPages()">পৃষ্ঠাসমূহ ছেভ আৰু লাইভ কৰক</button>
+    `;
+  } else if (tab === 'zodiac') {
+    const bulkText = (state.zodiac || DEFAULT_ZODIAC).map(([r,t]) => `${r}: ${t}`).join('\n');
+    body = `
+      <div class="form-group"><label>বেনাৰৰ তলৰ বিশেষ বাৰ্তা</label><input type="text" id="cfgDaySpecial" value="${state.config.daySpecial||''}"></div>
+      <div class="form-group">
+        <label>১২টা ৰাশি একেলগে পেষ্ট কৰক (ৰূপ: <code>মেষ: ...</code> প্ৰতি শাৰীত এটা)</label>
+        <textarea id="bulkZodiacText" rows="13">${bulkText}</textarea>
+      </div>
+      <button class="btn" onclick="saveBulkZodiac()">একেলগে ৰাশিফল ছেভ কৰক</button>
+    `;
+  } else if (tab === 'dict') {
+    const bulkDict = (state.dictionary || []).map(d => `${d.word} - ${d.meaning}${d.example ? ' | ' + d.example : ''}`).join('\n');
+    body = `
+      <div class="form-group">
+        <label>শব্দ-অৰ্থ একেলগে পেষ্ট কৰক (<code>শব্দ - অৰ্থ | উদাহৰণ</code>)</label>
+        <textarea id="bulkDictText" rows="8">${bulkDict}</textarea>
+      </div>
+      <button class="btn" onclick="saveBulkDict()">অভিধান আপডেট কৰক</button>
+    `;
+  } else if (tab === 'quiz') {
+    const bulkQuiz = (state.quizzes || []).map(q => `${q.question} | ${(q.options||[]).join(',')} | ${(q.correctIndex||0)+1}`).join('\n');
+    body = `
+      <div class="form-group">
+        <label>কুইজ একেলগে পেষ্ট কৰক (<code>প্ৰশ্ন | ব১,ব২,ব৩,ব৪ | শুদ্ধ নং</code>)</label>
+        <textarea id="bulkQuizText" rows="7">${bulkQuiz}</textarea>
+      </div>
+      <button class="btn" onclick="saveBulkQuiz()">কুইজ আপডেট কৰক</button>
+    `;
+  } else if (tab === 'cats') {
+    const protectedCats = ['সকলো', 'জনপ্ৰিয়', 'ই-বুক'];
+    const editableCats = (state.categories || DEFAULT_CATEGORIES).filter(c => !protectedCats.includes(c));
+    body = `
+      <div class="form-group">
+        <label>শিতানসমূহ একেলগে পেষ্ট বা সলনি কৰক (কমা বা নতুন শাৰীত)</label>
+        <textarea id="bulkCatsText" rows="5">${editableCats.join(', ')}</textarea>
+      </div>
+      <button class="btn" onclick="saveBulkCats()">শিতান আপডেট কৰক</button>
+    `;
+  } else if (tab === 'menu') {
+    const bulkMenu = (state.config.customButtons || []).map(b => `${b.label} | ${b.url}`).join('\n');
+    body = `
+      <div class="form-group">
+        <label>মেনু বুটাম একেলগে পেষ্ট কৰক (<code>নাম | https://...</code>)</label>
+        <textarea id="bulkMenuText" rows="6">${bulkMenu}</textarea>
+      </div>
+      <button class="btn" onclick="saveBulkMenu()">মেনু আপডেট কৰক</button>
+    `;
+  } else if (tab === 'posts') {
+    body = (state.posts||[]).map(p=>`
+      <div style="border:1px solid #ddd;padding:8px;border-radius:10px;margin-bottom:8px;font-size:14px;">
+        <strong style="color:#9f1239;">${p.title || p.category}</strong> (${p.authorName}): ${(p.text||'').slice(0,50)}...
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <button class="btn btn-secondary" style="padding:5px;font-size:13px;" onclick="togglePin('${p.id}')">${p.pinned?'Unpin':'Pin কৰক'}</button>
+          <button class="btn btn-danger" style="padding:5px;font-size:13px;" onclick="deletePost('${p.id}')">মুচক</button>
+        </div>
+      </div>
+    `).join('');
+  } else if (tab === 'ebooks') {
+    body = `
+      <div class="form-group"><label>ই-বুকৰ নাম</label><input type="text" id="ebTitle"></div>
+      <div class="form-group"><label>মূল্য (₹)</label><input type="number" id="ebPrice"></div>
+      <div class="form-group"><label>ডাউনলোড / পেমেণ্ট লিংক</label><input type="text" id="ebLink"></div>
+      <button class="btn" onclick="addEbook()">ই-বুক যোগ কৰক</button>
+      <div style="margin-top:10px;">
+        ${(state.ebooks||[]).map((b,i)=>`
+          <div style="border:1px solid #eee;padding:7px;border-radius:8px;margin-bottom:6px;font-size:14px;">
+            <strong>${b.title}</strong> (₹${b.price})
+            <button class="btn btn-danger" style="padding:4px;font-size:12px;" onclick="deleteEbook(${i})">মুচক</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else {
+    body = `
+      <div class="form-group"><label>Firebase Realtime DB URL</label><input type="text" id="cfgFbUrl" value="${state.config.firebaseUrl||''}"></div>
+      <div class="form-group"><label>লগো লিংক</label><input type="text" id="cfgLogo" value="${state.config.logo}"></div>
+      <div class="form-group"><label>বা ডাইৰেক্ট লগো আপলোড</label><input type="file" id="cfgLogoFile" accept="image/*"></div>
+      <div class="form-group"><label>বেনাৰ লিংক (পৰিষ্কাৰ বেনাৰ)</label><input type="text" id="cfgBanner" value="${state.config.banner}"></div>
+      <div class="form-group"><label>বা ডাইৰেক্ট বেনাৰ আপলোড</label><input type="file" id="cfgBannerFile" accept="image/*"></div>
+      <div class="form-group"><label>UPI ID</label><input type="text" id="cfgUpi" value="${state.config.upiId}"></div>
+      <div class="form-group"><label>QR Code লিংক</label><input type="text" id="cfgQr" value="${state.config.qrCode}"></div>
+      <div class="form-group"><label>বা ডাইৰেক্ট QR আপলোড</label><input type="file" id="cfgQrFile" accept="image/*"></div>
+      <div class="form-group"><label>বিজ্ঞাপন HTML</label><textarea id="cfgAd" rows="2">${state.config.adHtml||''}</textarea></div>
+      <button class="btn" onclick="saveAdminSettings()">সকলো ছেভ আৰু লাইভ কৰক</button>
+    `;
+  }
+
+  openModal(`
+    <h2>জাপি এডমিন পেনেল</h2>
+    <div class="admin-tabs">
+      <button class="admin-tab ${tab==='members'?'active':''}" onclick="openAdminPanel('members')">সদস্যতা</button>
+      <button class="admin-tab ${tab==='notices'?'active':''}" onclick="openAdminPanel('notices')">জাননী</button>
+      <button class="admin-tab ${tab==='pages'?'active':''}" onclick="openAdminPanel('pages')">পৃষ্ঠাসমূহ</button>
+      <button class="admin-tab ${tab==='zodiac'?'active':''}" onclick="openAdminPanel('zodiac')">ৰাশিফল</button>
+      <button class="admin-tab ${tab==='dict'?'active':''}" onclick="openAdminPanel('dict')">অভিধান</button>
+      <button class="admin-tab ${tab==='quiz'?'active':''}" onclick="openAdminPanel('quiz')">কুইজ</button>
+      <button class="admin-tab ${tab==='cats'?'active':''}" onclick="openAdminPanel('cats')">শিতান</button>
+      <button class="admin-tab ${tab==='menu'?'active':''}" onclick="openAdminPanel('menu')">মেনু</button>
+      <button class="admin-tab ${tab==='posts'?'active':''}" onclick="openAdminPanel('posts')">পোষ্ট</button>
+      <button class="admin-tab ${tab==='ebooks'?'active':''}" onclick="openAdminPanel('ebooks')">ই-বুক</button>
+      <button class="admin-tab ${tab==='settings'?'active':''}" onclick="openAdminPanel('settings')">ছেটিংছ</button>
+    </div>
+    ${body}
+  `);
+}
+
+async function approveMemberById() {
+  const id = document.getElementById('approveId').value.trim();
+  if (!id) return alert('ক্ৰমিক নং দিয়ক।');
+  const exp = new Date(Date.now() + 90*24*60*60*1000).toISOString();
+  if (!state.approvedMembers) state.approvedMembers = {};
+  state.approvedMembers[id] = exp;
+  if (localUser && localUser.id === id) { localUser.isMember = true; localUser.memberExpiry = exp; }
+  (state.posts || []).forEach(p => { if (p.authorId === id) p.authorMember = true; });
+  renderFeed(activeFilter);
+  await saveState();
+  alert(`${id} ক সদস্য হিচাপে অনুমোদন কৰা হ’ল!`);
+}
+async function approvePending(i) {
+  const m = state.pendingMembers[i];
+  document.getElementById('approveId').value = m.id;
+  await approveMemberById();
+  state.pendingMembers.splice(i, 1);
+  await saveState();
+  openAdminPanel('members');
+}
+function addAdminNotice() {
+  const title = document.getElementById('ntTitle').value.trim();
+  const text = document.getElementById('ntText').value.trim();
+  const linkImg = document.getElementById('ntImg').value.trim();
+  if (!title || !text) return alert('শিৰোনাম আৰু বিবৰণ দিয়ক।');
+  readImageFile('ntImgFile', async (fileImg) => {
+    const image = fileImg || linkImg;
+    if (!state.notices) state.notices = [];
+    state.notices.unshift({ id: 'n'+Date.now(), title, text, image, date: new Date().toLocaleDateString('as-IN') });
+    await saveState();
+    openAdminPanel('notices');
+  });
+}
+async function deleteNotice(i) {
+  state.notices.splice(i, 1);
+  await saveState();
+  openAdminPanel('notices');
+}
+async function saveAdminPages() {
+  state.config.services = document.getElementById('pgServices').value;
+  state.config.about = document.getElementById('pgAbout').value;
+  state.config.privacy = document.getElementById('pgPrivacy').value;
+  state.config.contact = document.getElementById('pgContact').value;
+  await saveState();
+  alert('পৃষ্ঠাসমূহ সফলভাৱে আপডেট হ’ল!');
+}
+async function saveBulkZodiac() {
+  state.config.daySpecial = document.getElementById('cfgDaySpecial').value.trim();
+  const raw = document.getElementById('bulkZodiacText').value || '';
+  const map = new Map(DEFAULT_ZODIAC);
+  raw.split('\n').forEach(line => {
+    const parts = line.split(/[:\-–]/);
+    if (parts.length >= 2) {
+      const r = parts[0].replace('ৰাশি','').trim();
+      const t = parts.slice(1).join(':').trim();
+      if (r && t) map.set(r, t);
+    }
+  });
+  state.zodiac = DEFAULT_ZODIAC.map(([r, oldT]) => [r, map.get(r) || oldT]);
+  setAutoDaySpecial();
+  await saveState();
+  alert('১২টা ৰাশি একেলগে আপডেট হ’ল!');
+}
+async function saveBulkDict() {
+  const raw = document.getElementById('bulkDictText').value || '';
+  state.dictionary = raw.split('\n').map(line => {
+    const [left, example=''] = line.split('|').map(s => s.trim());
+    const [word, ...rest] = (left || '').split(/[:\-–]/);
+    return word && rest.length ? { word: word.trim(), meaning: rest.join('-').trim(), example } : null;
+  }).filter(Boolean);
+  await saveState();
+  alert('অভিধান আপডেট হ’ল!');
+}
+async function saveBulkQuiz() {
+  const raw = document.getElementById('bulkQuizText').value || '';
+  state.quizzes = raw.split('\n').map(line => {
+    const parts = line.split('|').map(s => s.trim());
+    if (parts.length < 2) return null;
+    const options = (parts[1] || '').split(',').map(s => s.trim()).filter(Boolean);
+    const correctIndex = Math.max(0, Math.min(options.length - 1, (parseInt(parts[2], 10) || 1) - 1));
+    return parts[0] && options.length >= 2 ? { question: parts[0], options, correctIndex } : null;
+  }).filter(Boolean);
+  await saveState();
+  alert('কুইজ আপডেট হ’ল!');
+}
+async function saveBulkCats() {
+  const raw = document.getElementById('bulkCatsText').value || '';
+  const extra = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+  state.categories = ['সকলো', 'জনপ্ৰিয়', ...new Set(extra.filter(c => !['সকলো','জনপ্ৰিয়','ই-বুক'].includes(c))), 'ই-বুক'];
+  renderCategories();
+  await saveState();
+  alert('শিতানসমূহ আপডেট হ’ল!');
+}
+async function saveBulkMenu() {
+  const raw = document.getElementById('bulkMenuText').value || '';
+  state.config.customButtons = raw.split('\n').map(line => {
+    const [label, url] = line.split('|').map(s => s.trim());
+    return label && url ? { label, url } : null;
+  }).filter(Boolean);
+  renderCustomButtons();
+  await saveState();
+  alert('মেনু বুটাম আপডেট হ’ল!');
+}
+async function togglePin(id) {
+  const p = state.posts.find(x => x.id === id);
+  if (p) p.pinned = !p.pinned;
+  renderFeed(activeFilter);
+  await saveState();
+  openAdminPanel('posts');
+}
+async function deletePost(id) {
+  state.posts = state.posts.filter(p => p.id !== id);
+  renderFeed(activeFilter);
+  openAdminPanel('posts');
+  await saveState();
+}
+async function addEbook() {
+  if (!state.ebooks) state.ebooks = [];
+  state.ebooks.push({ title: document.getElementById('ebTitle').value, price: document.getElementById('ebPrice').value, link: document.getElementById('ebLink').value });
+  await saveState();
+  openAdminPanel('ebooks');
+}
+async function deleteEbook(i) {
+  state.ebooks.splice(i, 1);
+  await saveState();
+  openAdminPanel('ebooks');
+}
+function saveAdminSettings() {
+  state.config.firebaseUrl = document.getElementById('cfgFbUrl').value.trim();
+  state.config.upiId = document.getElementById('cfgUpi').value.trim();
+  state.config.adHtml = document.getElementById('cfgAd').value;
+  const linkLogo = document.getElementById('cfgLogo').value.trim();
+  const linkBanner = document.getElementById('cfgBanner').value.trim();
+  const linkQr = document.getElementById('cfgQr').value.trim();
+
+  readImageFile('cfgLogoFile', (logoFile) => {
+    readImageFile('cfgBannerFile', (bannerFile) => {
+      readImageFile('cfgQrFile', async (qrFile) => {
+        state.config.logo = logoFile || linkLogo || DEFAULT_CONFIG.logo;
+        state.config.banner = bannerFile || linkBanner || DEFAULT_CONFIG.banner;
+        state.config.qrCode = qrFile || linkQr || DEFAULT_CONFIG.qrCode;
+        refreshUI();
+        await saveState();
+        alert('ছেটিংছ, ফটো আৰু Firebase সংযোগ সফলভাৱে আপডেট হ’ল!');
+      });
+    });
+  });
+}
+
+function openDrawer() { document.getElementById('drawerOverlay').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+function openModal(html) { document.getElementById('modalContent').innerHTML = `<button class="modal-close" onclick="closeModal()">&times;</button>` + html; document.getElementById('modalBg').classList.add('open'); }
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+initApp();
+</script>
+</body>
+</html>
